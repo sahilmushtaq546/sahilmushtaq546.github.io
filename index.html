@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Cut · Free image compressor and subtitle converter</title>
+<meta name="description" content="Compress JPG, PNG and WebP images to a target size. Fix subtitle delays and convert SRT and WebVTT, right in your browser. No sign-in.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#172a28;font:16px system-ui,sans-serif}main,header,footer{max-width:1030px;margin:auto;padding:22px 24px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #ccd1c7}header b{font-size:21px;letter-spacing:-1px}i{background:#ff6638;color:#152820;display:inline-block;padding:3px 8px;transform:rotate(-8deg);margin-right:8px;border-radius:6px}a{color:inherit;text-underline-offset:4px}small,footer,.hint{color:#52655e;font-size:14px;line-height:1.55}h1{font-size:clamp(41px,6vw,74px);line-height:1;letter-spacing:-.065em;margin:27px 0 15px}h1 span{color:#0b7255}p{line-height:1.55;margin:10px 0 26px}nav{display:flex;gap:5px;margin:34px 0 16px;border-radius:14px;background:#e3e7de;padding:5px;width:fit-content}button,.action{font:inherit;font-weight:650;padding:13px 19px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:inherit;text-decoration:none;text-align:center}nav [aria-pressed=true]{color:white;background:#163a32}article{background:white;border:1px solid #d8ded6;border-radius:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:26px;box-shadow:0 6px 0 #132e2310}section{min-width:0}h2{font-size:25px;letter-spacing:-1px;margin:0 0 16px}.pick{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#e9f3e9;border:2px dashed #91b3a5;border-radius:15px;min-height:290px;gap:10px;overflow:hidden;cursor:pointer;padding:20px}.pick:focus-within{outline:3px solid teal}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}svg{width:110px;height:92px}label{font-size:14px;font-weight:600;display:block}input,select,textarea{width:100%;padding:12px;border:1px solid #bccbc4;background:#fcfdfb;color:#142f28;border-radius:9px;font:16px system-ui;margin:6px 0 13px}.row label{flex:1}.action{display:block;background:#bdf16b;width:100%;margin-top:12px}.action:hover{background:#a8e949}button:disabled{opacity:.55;cursor:wait}output{display:block;margin-top:12px;line-height:1.5;overflow-wrap:anywhere}img{max-width:100%;max-height:215px;object-fit:contain}textarea{height:197px;resize:vertical;font:14px/1.45 monospace}.demo{padding:6px 0;font-size:14px;text-decoration:underline}.save{background:#143d32;color:white}.save:hover{background:#116953}[hidden]{display:none!important}footer{padding-top:10px}#stats{font-size:14px}input[type=file]{max-width:100%;font-size:14px}
+@media(max-width:690px){article{grid-template-columns:1fr;padding:16px;gap:18px}.pick{min-height:184px}main,header,footer{padding:15px}nav{width:100%;margin-top:20px}nav button{flex:1;padding:12px 4px;font-size:14px}header small{font-size:12px}h1{margin-top:18px}}
+</style></head>
+<body>
+<header><b><i>✂</i>Pocket Cut</b><small>Local processing · Free</small></header>
+<main>
+<h1>Small files.<br><span>On-time captions.</span></h1>
+<p>Get an image under a size limit or fix a subtitle delay. Your files stay on this device.</p>
+<nav aria-label="Choose a tool"><button id="picTab" aria-pressed="true">Image compressor</button><button id="subTab" aria-pressed="false">Subtitle tools</button></nav>
+<article id="pics">
+<label class="pick"><svg id="icon" viewBox="0 0 120 100" aria-hidden="true"><rect x="32" y="11" width="80" height="71" rx="9" fill="#ff794c" stroke="#153c33" stroke-width="3" transform="rotate(10 72 45)"/><g transform="rotate(-8 52 55)" stroke="#153c33" stroke-width="3"><rect x="10" y="19" width="85" height="68" rx="8" fill="#fff"/><circle cx="72" cy="39" r="9" fill="#ffe06c"/><path d="M11 72L37 43L62 70L75 56L94 75V79Q94 87 86 87H18Q11 87 11 79Z" fill="#bdf16b"/></g></svg>
+<img hidden id="preview" alt="Selected image preview"><strong id="imageName">Choose an image</strong><small id="stats">JPEG, PNG or WebP · Up to 25 MB</small><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<section><h2>Compress to a target</h2>
+<div class="row"><label>Target (KB)<input id="target" type="number" min="5" max="25000" value="200"></label><label>Output<select id="fmt"><option>JPEG</option><option>WebP</option></select></label></div>
+<label>Maximum width (pixels)<input id="width" type="number" min="32" max="12000" value="1920"></label>
+<div class="hint">Large images may be resized. Transparent areas turn white in JPEG. Animated files become stills.</div>
+<button class="action" id="compress">Compress image ↓</button><output id="msg"></output><a hidden class="action save" id="imageSave">Download image</a></section></article>
+<article id="subs" hidden>
+<section><div class="row"><label for="text">Paste captions or open a file</label><button class="demo" id="sample">Load example</button></div>
+<input type="file" id="file" aria-label="Open subtitle file" accept=".srt,.vtt"><textarea id="text" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,000&#10;Hello, world!"></textarea></section>
+<section><h2>Sync &amp; convert</h2><div class="row"><label>Shift (seconds)<input id="shift" type="number" step="0.1" value="0"></label><label>Save as<select id="type"><option>SRT</option><option>VTT</option><option>TXT</option></select></label></div>
+<div class="hint">Positive shifts show captions later. Negative shifts show them earlier. Cues ending before zero are removed. Exports keep text, not layout settings.</div>
+<button class="action" id="convert">Prepare subtitles ↓</button><output id="message"></output><a class="action save" hidden id="subSave">Download subtitles</a></section></article>
+</main>
+<footer><a href="https://github.com/sahilmushtaq546">Built by Sahil_mushtaq07</a><a href="https://github.com/sahilmushtaq546/sahilmushtaq546.github.io">View source ↗</a></footer>
+<script src="tools.js"></script></body></html>
